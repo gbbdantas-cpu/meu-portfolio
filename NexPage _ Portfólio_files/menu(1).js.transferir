@@ -1,0 +1,2098 @@
+const data=[
+ {
+  "id": 0,
+  "cat": "No precinho",
+  "group": 0,
+  "name": "Smash Mini Lanche Brioche",
+  "price": 15.99,
+  "desc": "",
+  "img": "fotos/0.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche (40 g)",
+     "Hambúrguer artesanal (70 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 1,
+  "cat": "No precinho",
+  "group": 0,
+  "name": "X Hot Dog",
+  "price": 17.99,
+  "desc": "Duas salsichas, batata palha, milho, ervilha, Catupiry, cheddar e molhos. Sem prensar.",
+  "img": "fotos/1.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão de hot dog",
+     "2 salsichas",
+     "Ketchup",
+     "Mostarda",
+     "Maionese",
+     "Batata palha",
+     "Milho",
+     "Ervilha",
+     "Catupiry",
+     "Cheddar"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 2,
+  "cat": "No precinho",
+  "group": 0,
+  "name": "X Bacon Brioche",
+  "price": 26.99,
+  "desc": "",
+  "img": "fotos/2.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Bacon",
+     "Queijo prato",
+     "Molho especial"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 3,
+  "cat": "No precinho",
+  "group": 0,
+  "name": "X Costela",
+  "price": 27.99,
+  "desc": "",
+  "img": "fotos/3.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão francês boleado",
+     "Hambúrguer de costela (160 g)",
+     "Queijo",
+     "Bacon",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 4,
+  "cat": "Combinações",
+  "group": 1,
+  "name": "X Burguer Brioche + batata",
+  "price": 31.99,
+  "desc": "Refri de 200 ml e maionese temperada.",
+  "img": "fotos/4.jpg",
+  "sections": [
+   [
+    "X Burguer Brioche",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita",
+     "Refrigerante (200 ml)",
+     "Maionese temperada"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 5,
+  "cat": "Combinações",
+  "group": 1,
+  "name": "X Costela + batata",
+  "price": 32.99,
+  "desc": "Refri de 200 ml e maionese temperada.",
+  "img": "fotos/5.jpg",
+  "sections": [
+   [
+    "X Costela Francês",
+    [
+     "Pão francês boleado",
+     "Hambúrguer de costela (160 g)",
+     "Queijo",
+     "Bacon",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita",
+     "Refrigerante (200 ml)",
+     "Maionese temperada"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 6,
+  "cat": "Combinações",
+  "group": 1,
+  "name": "X Bacon Gergelim + batata",
+  "price": 37.99,
+  "desc": "Refri de 200 ml e Honey.",
+  "img": "fotos/6.jpg",
+  "sections": [
+   [
+    "X Bacon",
+    [
+     "Pão de gergelim",
+     "Hambúrguer artesanal (140 g)",
+     "Queijo prato",
+     "Bacon",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita",
+     "Refrigerante (200 ml)",
+     "Honey à escolha"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 7,
+  "cat": "Combinações",
+  "group": 1,
+  "name": "X Burguer Brioche + X Egg",
+  "price": 47.99,
+  "desc": "Duas batatas e maionese temperada.",
+  "img": "fotos/7.jpg",
+  "sections": [
+   [
+    "X Burguer Brioche",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "X Egg Brioche",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Queijo prato",
+     "Ovo",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "2 porções de fritas",
+     "Maionese temperada"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 8,
+  "cat": "Combinações",
+  "group": 1,
+  "name": "X Costela + X Cheddar",
+  "price": 59.99,
+  "desc": "Pães brioche, duas batatas e dois refris de 200 ml.",
+  "img": "fotos/8.jpg",
+  "sections": [
+   [
+    "X Costela Brioche",
+    [
+     "Pão brioche",
+     "Hambúrguer de costela (160 g)",
+     "Queijo",
+     "Bacon",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "X Cheddar Brioche",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Bacon",
+     "Cheddar",
+     "Cebola caramelizada"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "2 porções de fritas",
+     "2 refrigerantes (200 ml cada)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 9,
+  "cat": "Combinações",
+  "group": 1,
+  "name": "X Monstro + X Chefão da Costela",
+  "price": 87.99,
+  "desc": "Cupim e costela com dois refris de 200 ml.",
+  "img": "fotos/9.jpg",
+  "sections": [
+   [
+    "X Monstro de Cupim",
+    [
+     "Pão brioche",
+     "2 hambúrgueres de cupim (120 g cada)",
+     "Bacon crocante",
+     "Tomate",
+     "Cebola crispy",
+     "Muçarela empanada",
+     "Maionese grill"
+    ]
+   ],
+   [
+    "X Chefão da Costela",
+    [
+     "Pão brioche",
+     "2 hambúrgueres de costela (120 g cada)",
+     "Cebola crispy",
+     "Muçarela empanada",
+     "Alface",
+     "Picles",
+     "Maionese temperada"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "2 refrigerantes (200 ml cada)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 10,
+  "cat": "Combinações",
+  "group": 1,
+  "name": "2 X Costela + 2 X Cheddar Australiano",
+  "price": 119.99,
+  "desc": "Quatro batatas e Coca-Cola de 2 litros.",
+  "img": "fotos/10.jpg",
+  "sections": [
+   [
+    "Lanches",
+    [
+     "2 X Costela"
+    ]
+   ],
+   [
+    "2 × X Cheddar Bacon",
+    [
+     "Pão australiano",
+     "Hambúrguer artesanal (140 g)",
+     "Bacon",
+     "Cheddar",
+     "Cebola caramelizada"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "4 porções de fritas",
+     "Coca-Cola (2 L)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 11,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Egg Brioche",
+  "price": 26.99,
+  "desc": "Carne artesanal de 140 g, queijo prato, ovo e molho especial.",
+  "img": "fotos/11.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Queijo prato",
+     "Ovo",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 12,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Burguer Brioche",
+  "price": 27.99,
+  "desc": "Carne artesanal de 140 g, queijo prato, molho especial, alface americana e tomate.",
+  "img": "fotos/12.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 13,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Bacon Brioche",
+  "price": 29.99,
+  "desc": "Carne artesanal de 140 g, bacon, queijo prato e molho especial.",
+  "img": "fotos/13.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Bacon",
+     "Queijo prato",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 14,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Cheddar Onion",
+  "price": 31.99,
+  "desc": "Carne de 140 g, queijo e cheddar no brioche.",
+  "img": "fotos/14.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Queijo",
+     "Cheddar",
+     "Cebola crocante"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 15,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Cheddar Brioche",
+  "price": 32.99,
+  "desc": "Carne de 140 g, bacon, cheddar e cebola caramelizada.",
+  "img": "fotos/15.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Bacon",
+     "Cheddar",
+     "Cebola caramelizada"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 16,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Costela Brioche",
+  "price": 32.99,
+  "desc": "Blend de costela de 160 g, queijo, bacon, alface americana e tomate.",
+  "img": "fotos/16.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer de costela (160 g)",
+     "Queijo",
+     "Bacon",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 17,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Chiken Brioche",
+  "price": 28.99,
+  "desc": "Peito de frango empanado, alface americana, tomate e maionese gourmet.",
+  "img": "fotos/17.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Peito de frango empanado",
+     "Alface americana",
+     "Tomate",
+     "Maionese gourmet"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ],
+  "previousPrice": 40,
+  "discount": 28
+ },
+ {
+  "id": 18,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Crispy Chiken",
+  "price": 33.99,
+  "desc": "Frango empanado, bacon, Catupiry, alface, tomate, cebola crispy e maionese.",
+  "img": "fotos/18.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Peito de frango empanado",
+     "Bacon",
+     "Catupiry",
+     "Alface",
+     "Tomate",
+     "Cebola crispy",
+     "Maionese de mostarda e mel"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 19,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Kids",
+  "price": 32.99,
+  "desc": "Lanche médio com pão de gergelim, carne de 80 g, queijo prato, alface, tomate e molho especial.",
+  "img": "fotos/19.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão de gergelim (50 g)",
+     "Hambúrguer artesanal (80 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita",
+     "Nuggets"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 20,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Queijo Empanado",
+  "price": 31.99,
+  "desc": "Hambúrguer de queijo empanado, maionese, alface e tomate.",
+  "img": "fotos/20.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer de queijo empanado",
+     "Maionese",
+     "Alface",
+     "Tomate"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 21,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Brioche Hot",
+  "price": 34.99,
+  "desc": "Carne de 160 g, bacon, Catupiry e geleia. Levemente picante.",
+  "img": "fotos/21.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Carne (160 g)",
+     "Bacon crocante",
+     "Catupiry",
+     "Geleia de pimenta"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 22,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Doritos Bacon",
+  "price": 34.99,
+  "desc": "Carne artesanal de 140 g, cheddar, bacon e Doritos.",
+  "img": "fotos/22.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (140 g)",
+     "Cheddar",
+     "Bacon",
+     "Doritos"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 23,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Premium",
+  "price": 34.99,
+  "desc": "Carne de 160 g, queijo, ketchup, alface, tomate, cebola roxa e picles.",
+  "img": "fotos/23.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer artesanal (160 g)",
+     "Queijo",
+     "Ketchup",
+     "Alface americana",
+     "Tomate",
+     "Cebola roxa",
+     "Picles"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 24,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Fishburguer",
+  "price": 36.99,
+  "desc": "Peixe empanado, alface, tomate e molho tártaro com cebola roxa.",
+  "img": "fotos/24.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer de peixe empanado",
+     "Alface americana",
+     "Tomate",
+     "Molho tártaro da casa com cebola roxa"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 25,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Cupim",
+  "price": 36.99,
+  "desc": "Cupim de 160 g, queijo, alface, tomate, cebola roxa e molho verde.",
+  "img": "fotos/25.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "Hambúrguer de cupim (160 g)",
+     "Queijo",
+     "Alface americana",
+     "Tomate",
+     "Cebola roxa",
+     "Molho verde especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 26,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Monstro de Cupim",
+  "price": 44.99,
+  "desc": "Dois hambúrgueres de cupim de 120 g, bacon crocante, tomate, cebola crispy e muçarela empanada.",
+  "img": "fotos/26.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "2 hambúrgueres de cupim (120 g cada)",
+     "Bacon crocante",
+     "Tomate",
+     "Cebola crispy",
+     "Muçarela empanada",
+     "Maionese grill"
+    ]
+   ]
+  ],
+  "previousPrice": 60,
+  "discount": 25
+ },
+ {
+  "id": 27,
+  "cat": "Brioche",
+  "group": 2,
+  "name": "X Chefão da Costela",
+  "price": 60.0,
+  "desc": "Dois hambúrgueres de costela de 120 g, cebola crispy, muçarela empanada e alface.",
+  "img": "fotos/27.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão brioche",
+     "2 hambúrgueres de costela (120 g cada)",
+     "Cebola crispy",
+     "Muçarela empanada",
+     "Alface",
+     "Picles",
+     "Maionese temperada"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 28,
+  "cat": "Gergelim e australiano",
+  "group": 3,
+  "name": "X Bacon",
+  "price": 29.99,
+  "desc": "Pão de gergelim, carne de 140 g, queijo prato, bacon, molho especial, alface e tomate.",
+  "img": "fotos/28.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão de gergelim",
+     "Hambúrguer artesanal (140 g)",
+     "Queijo prato",
+     "Bacon",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 29,
+  "cat": "Gergelim e australiano",
+  "group": 3,
+  "name": "X Cheddar Bacon",
+  "price": 28.99,
+  "desc": "Pão australiano, carne de 140 g, bacon, cheddar e cebola caramelizada.",
+  "img": "fotos/29.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão australiano",
+     "Hambúrguer artesanal (140 g)",
+     "Bacon",
+     "Cheddar",
+     "Cebola caramelizada"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 30,
+  "cat": "Gergelim e australiano",
+  "group": 3,
+  "name": "X Salada",
+  "price": 34.99,
+  "desc": "Carne de 140 g, ovo, queijo prato, presunto, molho especial e alface.",
+  "img": "fotos/30.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão de gergelim",
+     "Hambúrguer artesanal (140 g)",
+     "Ovo",
+     "Presunto",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 31,
+  "cat": "Gergelim e australiano",
+  "group": 3,
+  "name": "X Tudo",
+  "price": 39.99,
+  "desc": "Carne de 140 g, ovo, presunto, queijo prato, bacon, calabresa, Catupiry e molho especial.",
+  "img": "fotos/31.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão de gergelim",
+     "Hambúrguer artesanal (140 g)",
+     "Ovo",
+     "Presunto",
+     "Queijo prato",
+     "Bacon",
+     "Calabresa",
+     "Catupiry",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 32,
+  "cat": "Gergelim e australiano",
+  "group": 3,
+  "name": "X Especial",
+  "price": 44.99,
+  "desc": "Duas carnes de 140 g, ovo, presunto, queijo prato, bacon, calabresa e Catupiry.",
+  "img": "fotos/32.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão de gergelim",
+     "2 hambúrgueres artesanais (140 g cada)",
+     "Ovo",
+     "Presunto",
+     "Queijo prato",
+     "Bacon",
+     "Calabresa",
+     "Catupiry",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 33,
+  "cat": "Pão francês",
+  "group": 4,
+  "name": "X Costela Francês",
+  "price": 28.99,
+  "desc": "Blend de costela de 160 g, queijo, bacon, alface e tomate.",
+  "img": "fotos/33.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão francês boleado",
+     "Hambúrguer de costela (160 g)",
+     "Queijo",
+     "Bacon",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ],
+  "previousPrice": 40,
+  "discount": 28
+ },
+ {
+  "id": 34,
+  "cat": "Pão francês",
+  "group": 4,
+  "name": "X Bacon Francês",
+  "price": 30.99,
+  "desc": "Carne de 140 g, queijo prato, bacon, molho especial, alface e tomate.",
+  "img": "fotos/34.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão francês boleado",
+     "Hambúrguer artesanal (140 g)",
+     "Queijo prato",
+     "Bacon",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 35,
+  "cat": "Pão francês",
+  "group": 4,
+  "name": "X Linguiça Francês",
+  "price": 33.99,
+  "desc": "Hambúrguer de linguiça, ovo, queijo, molho especial, alface e tomate.",
+  "img": "fotos/35.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão francês boleado",
+     "Hambúrguer de linguiça",
+     "Ovo",
+     "Queijo",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 36,
+  "cat": "Pão francês",
+  "group": 4,
+  "name": "X Filé Mignon Francês",
+  "price": 36.99,
+  "desc": "Tiras de filé mignon de 100 g, queijo prato, tomate e cebola roxa.",
+  "img": "fotos/36.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão francês boleado",
+     "Filé mignon em tiras (100 g)",
+     "Queijo prato",
+     "Tomate",
+     "Cebola roxa no shoyu",
+     "Maionese gourmet"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 37,
+  "cat": "Vegetariano",
+  "group": 5,
+  "name": "X Grão de Bico",
+  "price": 36.99,
+  "desc": "Pão de gergelim, hambúrguer de grão-de-bico, maionese vegana, cebola empanada, tomate e alface.",
+  "img": "fotos/37.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão de gergelim",
+     "Hambúrguer de grão-de-bico",
+     "Maionese vegana",
+     "Cebola empanada",
+     "Tomate",
+     "Alface americana"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 38,
+  "cat": "Família",
+  "group": 6,
+  "name": "Monte seu combo",
+  "price": null,
+  "desc": "",
+  "img": "fotos/38.jpg",
+  "sections": [
+   [
+    "Montagem",
+    [
+     "Lanches e acompanhamentos à escolha"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 39,
+  "cat": "Família",
+  "group": 6,
+  "name": "Combo Família Mini",
+  "price": 54.99,
+  "desc": "Três lanches baby no brioche com carne de 60 g, queijo prato, molho especial e salada.",
+  "img": "fotos/39.jpg",
+  "sections": [
+   [
+    "3 lanches · ingredientes de cada um",
+    [
+     "Pão brioche (40 g)",
+     "Hambúrguer (60 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Fritas médias",
+     "12 anéis de cebola"
+    ]
+   ]
+  ],
+  "previousPrice": 70,
+  "discount": 21
+ },
+ {
+  "id": 40,
+  "cat": "Família",
+  "group": 6,
+  "name": "Combo Família Mini Sensação",
+  "price": 67.99,
+  "desc": "Dois lanches kids com carne de 80 g, queijo prato, salada e molho especial.",
+  "img": "fotos/40.jpg",
+  "sections": [
+   [
+    "2 lanches · ingredientes de cada um",
+    [
+     "Pão brioche (50 g)",
+     "Hambúrguer (80 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Batata com cheddar",
+     "12 mini pastéis de queijo",
+     "12 mini pastéis de carne"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 41,
+  "cat": "Família",
+  "group": 6,
+  "name": "Combo Baby 1",
+  "price": 89.99,
+  "desc": "Seis mini lanches no brioche, servidos na caixa.",
+  "img": "fotos/41.jpg",
+  "sections": [
+   [
+    "6 lanches · ingredientes de cada um",
+    [
+     "Pão brioche (40 g)",
+     "Hambúrguer (60 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Fritas grandes",
+     "12 mini pastéis de queijo",
+     "12 mini pastéis de carne"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 42,
+  "cat": "Família",
+  "group": 6,
+  "name": "Combo Baby 2",
+  "price": 94.99,
+  "desc": "Cinco mini lanches no brioche, servidos na caixa.",
+  "img": "fotos/42.jpg",
+  "sections": [
+   [
+    "5 lanches · ingredientes de cada um",
+    [
+     "Pão brioche (40 g)",
+     "Hambúrguer (60 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Fritas grandes",
+     "15 mini coxinhas",
+     "15 mini bolinhas de queijo"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 43,
+  "cat": "Família",
+  "group": 6,
+  "name": "Combo Família Top",
+  "price": 99.99,
+  "desc": "Três lanches de carne de 70 g no brioche com queijo prato, salada e molho especial.",
+  "img": "fotos/43.jpg",
+  "sections": [
+   [
+    "3 lanches · ingredientes de cada um",
+    [
+     "Pão brioche (50 g)",
+     "Hambúrguer (70 g)",
+     "Queijo prato",
+     "Alface americana",
+     "Tomate",
+     "Molho especial"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Calabresa pequena",
+     "Fritas grandes",
+     "12 nuggets",
+     "12 anéis de cebola"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 44,
+  "cat": "Beirutes",
+  "group": 7,
+  "name": "Beirute Americano",
+  "price": 46.99,
+  "desc": "Dois hambúrgueres, queijo, presunto, ovo, alface, tomate e molho especial. Sem fritas.",
+  "img": "fotos/44.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão da casa",
+     "2 hambúrgueres",
+     "Queijo",
+     "Presunto",
+     "Ovo",
+     "Alface",
+     "Tomate",
+     "Molho especial"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 45,
+  "cat": "Beirutes",
+  "group": 7,
+  "name": "Beirute Moda da Casa",
+  "price": 46.99,
+  "desc": "Dois hambúrgueres, calabresa, bacon, Catupiry, alface, tomate e molho especial. Sem fritas.",
+  "img": "fotos/45.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Pão da casa",
+     "2 hambúrgueres",
+     "Calabresa",
+     "Bacon",
+     "Catupiry",
+     "Alface",
+     "Tomate",
+     "Molho especial"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 46,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Batata frita",
+  "price": null,
+  "desc": "",
+  "img": "fotos/46.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Batata frita"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 47,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Batata com cheddar e bacon",
+  "price": 36.99,
+  "desc": "Porção grande de 400 g.",
+  "img": "fotos/47.jpg",
+  "sections": [
+   [
+    "Ingredientes",
+    [
+     "Batata frita",
+     "Cheddar",
+     "Bacon"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 48,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Batata rústica",
+  "price": null,
+  "desc": "",
+  "img": "fotos/48.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Batata rústica"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 49,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Cebola empanada",
+  "price": null,
+  "desc": "",
+  "img": "fotos/49.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Anéis de cebola empanada"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 50,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Dadinho de tapioca tradicional",
+  "price": 29.99,
+  "desc": "",
+  "img": "fotos/50.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "10 dadinhos de tapioca"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 51,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Nuggets",
+  "price": null,
+  "desc": "",
+  "img": "fotos/51.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Nuggets de frango empanado"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 52,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Mini bolinhas de queijo • 20 un.",
+  "price": 26.99,
+  "desc": "",
+  "img": "fotos/52.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "20 mini bolinhas de queijo"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 53,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Mini coxinhas de frango • 20 un.",
+  "price": 26.99,
+  "desc": "",
+  "img": "fotos/53.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "20 mini coxinhas de frango"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 54,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Mandioca frita • 500 g",
+  "price": 26.99,
+  "desc": "",
+  "img": "fotos/54.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Mandioca frita (500 g)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 55,
+  "cat": "Porções",
+  "group": 8,
+  "name": "Calabresa • média",
+  "price": 31.99,
+  "desc": "",
+  "img": "fotos/55.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Calabresa fatiada para 2 pessoas"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 56,
+  "cat": "Molhos",
+  "group": 9,
+  "name": "Catupiry",
+  "price": 7.99,
+  "desc": "",
+  "img": "fotos/56.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Requeijão cremoso Polenghi (50 ml)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 57,
+  "cat": "Molhos",
+  "group": 9,
+  "name": "Cheddar",
+  "price": 7.99,
+  "desc": "",
+  "img": "fotos/57.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Cheddar cremoso Polenghi (50 ml)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 58,
+  "cat": "Molhos",
+  "group": 9,
+  "name": "Molho especial da casa",
+  "price": 6.99,
+  "desc": "",
+  "img": "fotos/58.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Molho especial da casa (50 ml)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 59,
+  "cat": "Molhos",
+  "group": 9,
+  "name": "Maionese grill defumada",
+  "price": 6.99,
+  "desc": "",
+  "img": "fotos/59.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Maionese grill defumada (50 ml)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 60,
+  "cat": "Molhos",
+  "group": 9,
+  "name": "Maionese temperada",
+  "price": 6.99,
+  "desc": "",
+  "img": "fotos/60.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Maionese temperada (50 ml)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 61,
+  "cat": "Molhos",
+  "group": 9,
+  "name": "Geleia de pimenta",
+  "price": 7.99,
+  "desc": "",
+  "img": "fotos/61.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Geleia de pimenta (50 ml)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 62,
+  "cat": "Molhos",
+  "group": 9,
+  "name": "Barbecue",
+  "price": 5.99,
+  "desc": "",
+  "img": "fotos/62.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Barbecue (50 ml)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 63,
+  "cat": "Pastéis",
+  "group": 10,
+  "name": "Pastel de feira",
+  "price": null,
+  "desc": "",
+  "img": "fotos/63.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Pastel com recheio à escolha"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 64,
+  "cat": "Pastéis",
+  "group": 10,
+  "name": "Mini pastéis de queijo e carne • 32 un.",
+  "price": 35.99,
+  "desc": "",
+  "img": "fotos/64.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "16 mini pastéis de queijo",
+     "16 mini pastéis de carne"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 65,
+  "cat": "Churros",
+  "group": 11,
+  "name": "Churros espanhol • 5 palitinhos",
+  "price": null,
+  "desc": "",
+  "img": "fotos/65.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "5 palitinhos de churros",
+     "Açúcar",
+     "Canela",
+     "2 recheios (50 ml cada)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 66,
+  "cat": "Sobremesas",
+  "group": 12,
+  "name": "Honeycake",
+  "price": null,
+  "desc": "",
+  "img": "fotos/66.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Honeycake (67 g)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 67,
+  "cat": "Sobremesas",
+  "group": 12,
+  "name": "Sorvete artesanal de massa",
+  "price": null,
+  "desc": "",
+  "img": "fotos/67.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Sorvete de massa a cada 100 g"
+    ]
+   ],
+   [
+    "Opções conforme disponibilidade",
+    [
+     "M&Ms",
+     "Granulado",
+     "Amendoim",
+     "Granola",
+     "Cobertura de caramelo",
+     "Cobertura de chocolate",
+     "Cobertura de morango"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 68,
+  "cat": "Sobremesas",
+  "group": 12,
+  "name": "Sorvete Pingo de Neve • 2 L",
+  "price": null,
+  "desc": "",
+  "img": "fotos/68.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Sorvete de massa (2 L)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 69,
+  "cat": "Sobremesas",
+  "group": 12,
+  "name": "Sorvete de pistache • 1,8 L",
+  "price": 39.99,
+  "desc": "",
+  "img": "fotos/69.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Sorvete de pistache (1,8 L)"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 70,
+  "cat": "Açaí",
+  "group": 13,
+  "name": "Barca de açaí • 800 g",
+  "price": 44.99,
+  "desc": "",
+  "img": "fotos/70.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Açaí (800 g)"
+    ]
+   ],
+   [
+    "Acompanha",
+    [
+     "Banana",
+     "Manga",
+     "Morango",
+     "Leite condensado",
+     "Confete de chocolate",
+     "Granola"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 71,
+  "cat": "Açaí",
+  "group": 13,
+  "name": "Açaí • 1 L",
+  "price": 37.99,
+  "desc": "",
+  "img": "fotos/71.jpg",
+  "sections": [
+   [
+    "Porção",
+    [
+     "Açaí Pingo de Neve (1 L) sem acompanhamentos"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 72,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "Água sem gás • 500 ml",
+  "price": 3.99,
+  "desc": "",
+  "img": "fotos/72.webp",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Água sem gás",
+     "500 ml"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 73,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "Água com gás",
+  "price": 4.99,
+  "desc": "",
+  "img": "fotos/73.webp",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Água com gás"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 74,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "Schweppes • 350 ml",
+  "price": 7.5,
+  "desc": "",
+  "img": "fotos/74.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Schweppes",
+     "350 ml"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 75,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "Refrigerante em lata",
+  "price": null,
+  "desc": "",
+  "img": "fotos/bebida-catalogo-75.webp",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Refrigerante em lata"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 76,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "H2O • 500 ml",
+  "price": null,
+  "desc": "",
+  "img": "fotos/bebida-catalogo-76.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "H2O",
+     "500 ml"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 77,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "Refrigerante • 600 ml",
+  "price": null,
+  "desc": "",
+  "img": "fotos/bebida-catalogo-77.webp",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Refrigerante",
+     "600 ml"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 78,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "Refrigerante • 1 L",
+  "price": null,
+  "desc": "",
+  "img": "fotos/78.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Refrigerante",
+     "1 L"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 79,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "Refrigerante • 2 L",
+  "price": null,
+  "desc": "",
+  "img": "fotos/bebida-coca-2l.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Refrigerante",
+     "2 L"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 80,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "Monster tradicional • 473 ml",
+  "price": 15.99,
+  "desc": "",
+  "img": "fotos/80.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Monster tradicional",
+     "473 ml"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 81,
+  "cat": "Bebidas",
+  "group": 14,
+  "name": "Monster mango • 473 ml",
+  "price": 15.99,
+  "desc": "",
+  "img": "fotos/81.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Monster mango",
+     "473 ml"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 82,
+  "cat": "Sucos",
+  "group": 15,
+  "name": "Laranja natural • 500 ml",
+  "price": 16.99,
+  "desc": "",
+  "img": "fotos/82.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Laranja natural",
+     "500 ml"
+    ]
+   ],
+   [
+    "Ingredientes informados",
+    [
+     "Laranja"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 83,
+  "cat": "Sucos",
+  "group": 15,
+  "name": "Abacaxi natural • 500 ml",
+  "price": 16.99,
+  "desc": "",
+  "img": "fotos/83.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Abacaxi natural",
+     "500 ml"
+    ]
+   ],
+   [
+    "Ingredientes informados",
+    [
+     "Abacaxi"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 84,
+  "cat": "Sucos",
+  "group": 15,
+  "name": "Açaí com banana • 500 ml",
+  "price": 21.99,
+  "desc": "",
+  "img": "fotos/84.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Açaí com banana",
+     "500 ml"
+    ]
+   ],
+   [
+    "Ingredientes informados",
+    [
+     "Açaí",
+     "Banana"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 85,
+  "cat": "Sucos",
+  "group": 15,
+  "name": "Suflesh uva • 1 L",
+  "price": 14.99,
+  "desc": "",
+  "img": "fotos/85.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Suflesh uva",
+     "1 L"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 86,
+  "cat": "Sucos",
+  "group": 15,
+  "name": "Suflesh morango • 1 L",
+  "price": 14.99,
+  "desc": "",
+  "img": "fotos/86.jpg",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Suflesh morango",
+     "1 L"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": 87,
+  "cat": "Sucos",
+  "group": 15,
+  "name": "Suflesh maracujá • 1 L",
+  "price": 14.99,
+  "desc": "",
+  "img": "fotos/87.webp",
+  "sections": [
+   [
+    "Bebida",
+    [
+     "Suflesh maracujá",
+     "1 L"
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,85 @@
+const money=p=>p?p.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Consultar',safe=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;'),norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+
+const slides=[26,29,39],titles=['X Monstro<br><em>de Cupim</em>','X Cheddar<br><em>Bacon</em>','Combo<br><em>Família Mini</em>'],cats=[...new Set(data.map(x=>x.cat))],featured=[26,39,17,33,29,79]
+let slide=0,limit=12,group=-1,lines=privacyStore.load(data),editing=-1,current,num
+function offer(x,q=1){
+ if(!x.discount)return money(x.price*q)
+ return '<span class="deal"><span class="was"><del>'+money(x.previousPrice*q)+'</del><span class="off">'+x.discount+'% OFF</span></span><span class="now">'+money(x.price*q)+'</span></span>'
+}
+function hero(n){
+ slide=(slide+n+3)%3
+ let item=data[slides[slide]]
+ const picture=new Image();picture.alt=item.name;picture.fetchPriority="high";picture.sizes="(max-width: 740px) 110vw, (max-width: 1450px) 65vw, 1000px";picture.srcset=[960,1920,3840].map(w=>"destaques/"+item.id+"-"+w+".webp "+w+"w").join(", ");picture.src="destaques/"+item.id+"-1920.webp";photo.replaceChildren(picture)
+ headline.innerHTML=titles[slide];detail.textContent=item.desc;cost.innerHTML=offer(item);position.textContent='0'+(slide+1)+' / 03'
+}
+function sub(x){return x.cat+([9,26,27,44,45].includes(x.id)?" · Sem fritas":x.group===0?' · Sem batata':x.group>=2&&x.group<=5?' · Batata grátis':'')}
+function render(){
+ let term=norm(search.value.trim())
+ let list=data.filter(x=>(group<0||group===x.group)&&norm(x.name+' '+x.desc+" "+x.cat+" "+x.sections.flat(2).join(" ")).includes(term))
+ if(group<0&&!term)list=[...featured.map(id=>data[id]),...list.filter(x=>!featured.includes(x.id))]
+ grid.innerHTML=list.slice(0,limit).map(x=>'<button class=card data-cmd="openItem('+x.id+')">'+(x.img?'<img loading=lazy src="'+x.img+'" alt="">':'')+'<span class=info><b>'+x.name+'</b><span>'+sub(x)+'</span><span class=row>'+offer(x)+'<span class=plus>'+(x.price?'+':'↗')+'</span></span></button>').join('')||'<p>Nenhum resultado. Tente outro nome ou ingrediente.</p>'
+ more.hidden=list.length<=limit
+ Array.from(filters.children).forEach((el,i)=>{el.classList.toggle('active',i===group+1);el.setAttribute('aria-pressed',i===group+1)})
+}
+filters.innerHTML=['Todos',...cats].map((c,i)=>'<button data-cmd="choose('+(i-1)+')">'+c+'</button>').join('')
+function choose(k){group=k;limit=12;search.value='';render();filters.children[k+1].scrollIntoView({block:'nearest',inline:'nearest'})}
+function moveTabs(){filters.scrollBy({left:filters.scrollLeft+filters.clientWidth>=filters.scrollWidth-3?-filters.scrollWidth:filters.clientWidth*.75,behavior:'smooth'})}
+search.oninput=()=>{group=-1;limit=12;filters.scrollLeft=0;render()}
+const closeBtn='<button class=close aria-label="Fechar" data-cmd="dismiss">×</button>'
+function ingredients(x){
+ return x.sections.map(([title,parts])=>'<div class="parts"><h3>'+safe(title)+'</h3><ul>'+parts.map(p=>'<li>'+safe(p)+'</li>').join('')+'</ul></div>').join('')
+}
+function openItem(id,index=-1){
+ let x=data[id];editing=index;current=id;num=lines[index]?.q||1
+ product.innerHTML='<div class=row><h2>'+x.name+'</h2>'+closeBtn+'</div><div class="recipe">'+(x.img?'<img src="'+x.img+'" alt="">':'')+'<div><b>'+sub(x)+'</b>'+ingredients(x)+'</div></div><p class=allergy>Em caso de alergia, confirme a composição com a equipe.</p>'+(x.price?'<textarea id=note maxlength=250 aria-label="Observações" placeholder="Alguma observação?">'+safe(lines[index]?.note||'')+'</textarea><div class=row><span id=steps>'+step(num,-1)+'</span><b id=price>'+offer(x,num)+'</b></div><button class=btn data-cmd="saveItem()">'+(index<0?'Adicionar à sacola':'Salvar alterações')+'</button>':'<p>Preço sob consulta. Este item não está disponível para pagamento online.</p>')
+ product.showModal();product.scrollTop=0
+}
+function saveItem(){
+ let line={id:current,q:num,note:note.value.trim()}
+ if(editing<0)lines.push(line);else lines[editing]=line
+ product.close();showCart()
+}
+function adjust(i,d){
+ if(i<0){num=Math.max(1,Math.min(99,num+d));steps.innerHTML=step(num,-1);price.innerHTML=offer(data[current],num);return}
+ lines[i].q=Math.min(99,lines[i].q+d);if(!lines[i].q)lines.splice(i,1);showCart()
+}
+function update(){
+ privacyStore.save(lines)
+ let sum=lines.reduce((s,x)=>s+Math.round(data[x.id].price*100)*x.q,0)/100
+ count.textContent=lines.reduce((s,x)=>s+x.q,0)
+ floating.classList.toggle('visible',!!lines.length);floating.textContent='Ver sacola · '+money(sum)
+ return sum
+}
+function showCart(){
+ let sum=update()
+ cart.innerHTML='<div class=row><h2>Minha sacola</h2>'+closeBtn+'</div>'+lines.map(({id,q,note},i)=>'<article><div class=row><b>'+data[id].name+'</b><strong>'+offer(data[id],q)+'</strong></div><p>'+sub(data[id])+'<br>'+safe(note)+'</p><div class=row>'+step(q,i)+'<button data-cmd="openItem('+id+','+i+')">Editar</button><button data-cmd="remove('+i+')">Remover</button></div></article>').join('')+(lines.length?'<div class=row><b>Subtotal estimado</b><b>'+money(sum)+'</b></div>'+(sum<25?'<p>Faltam '+money(25-sum)+' para o pedido mínimo.</p>':'')+(sum>=25?'<button class=btn data-cmd="startCheckout()">Finalizar pedido</button>':''):'<p>Sua sacola está vazia.</p>')+'<button class="btn dark" data-cmd="back">Voltar ao cardápio</button>'
+ if(!cart.open)cart.showModal()
+}
+update();render();hero(0)
+function step(n,i){return '<div class=qty><button aria-label="Diminuir" data-cmd="adjust('+i+',-1)">−</button><b>'+n+'</b><button aria-label="Aumentar" data-cmd="adjust('+i+',1)">+</button></div>'}
+
+window.bagContents=()=>lines
+window.resetBag=()=>{lines=[];update();product.replaceChildren();cart.replaceChildren();document.querySelector('#checkout')?.replaceChildren()}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-cmd]')
+ if(!btn)return
+ const parts=/^([a-zA-Z]+)(?:[(](-?[0-9]+)?(?:,(-?[0-9]+))?[)])?$/.exec(btn.dataset.cmd)
+ if(!parts)return
+ const [,key,v,w]=parts,i=Number(v)
+ switch(key){
+ case 'showCart':showCart();break
+ case 'featured':openItem(slides[slide]);break
+ case 'hero':hero(i);break
+ case 'moveTabs':moveTabs();break
+ case 'more':limit+=12;render();break
+ case 'openItem':openItem(i,w===undefined?-1:Number(w));break
+ case 'choose':choose(i);break
+ case 'dismiss':btn.closest('dialog').close();break
+ case 'saveItem':saveItem();break
+ case 'remove':lines.splice(i,1);showCart();break
+ case 'startCheckout':window.startCheckout();break
+ case 'back':cart.close();location.hash='menu';document.getElementById('menu').scrollIntoView();break
+ case 'adjust':adjust(i,Number(w));break
+ }
+})
+window.catalogReady=true

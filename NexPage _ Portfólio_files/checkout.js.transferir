@@ -1,0 +1,56 @@
+(()=>{
+const dlg=document.createElement('dialog')
+dlg.id='checkout'
+dlg.setAttribute('aria-labelledby','payTitle')
+document.body.append(dlg)
+const art={
+ shop:'M4 11v10h16V11M3 10l2-7h14l2 7q-2 4-6 0-3 4-6 0-4 4-6 0M10 21v-6h4v6',
+ dining:'M4 3v6q0 3 4 3t4-3V3M8 3v18M20 21V3q-5 3-5 11h5',
+ card:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M2 10h20M6 15h4',
+ wallet:'M21 9V7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h16v-5M22 11h-5a2 2 0 0 0 0 5h5z',
+ pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ back:'M20 12H4m7-7-7 7 7 7',next:'M4 12h16m-7-7 7 7-7 7',close:'M6 6l12 12M6 18 18 6',ok:'M4 12l5 5L20 6',
+ bag:'M4 7h16l1 14H3L4 7M8 10V6a4 4 0 0 1 8 0v4'
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+art[k]+'"/></svg>'
+let dineIn,pay,rows,total,qty
+const address=()=>'Rua Guido Bonici, 205 · Jardim Belém'
+const label=()=>pay?(dineIn?'Pagar no local':'Pagar na retirada'):'Cartão online'
+function choice(action,key,title,selected,subtitle=''){
+ return '<button class="pick" data-action="'+action+'" aria-pressed="'+selected+'">'+icon(key)+'<span>'+title+(subtitle?'<span class="hint">'+subtitle+'</span>':'')+'</span><span class="mark"></span></button>'
+}
+function draw(done=false){
+ const saved=dlg.querySelector('.inside')?.scrollTop||0
+ const list=rows.map(r=>'<div class="dish"><img alt="" src="'+r.img+'"><div><b>'+r.name+'</b><span class="hint">'+r.q+' × '+money(r.price)+'</span>'+(r.note?'<span class="hint">'+safe(r.note)+'</span>':'')+'</div><strong>'+offer(r,r.q)+'</strong></div>').join('')
+ const setup='<div class="settings"><h3>Como prefere seu pedido?</h3><div class="ways">'+choice('pickup','shop','Retirada',!dineIn)+choice('dineIn','dining','Comer aqui',dineIn)+'</div><div class="address">'+icon('pin')+address()+'</div><h3>Forma de pagamento</h3>'+choice('card','card','Cartão online',!pay,'Cartão de teste •••• 4242')+choice('later','wallet',dineIn?'Pagar no local':'Pagar na retirada',pay,'No balcão da loja')+'</div>'
+ const confirmation='<div class="settings success"><div>'+icon('ok')+'</div><h3>Simulação concluída</h3><p>Nenhum pedido foi enviado à loja e nenhum valor foi cobrado.</p><b>'+(dineIn?'Comer aqui':'Retirada')+' · '+label()+'</b><p>'+address()+'</p></div>'
+ dlg.innerHTML='<div class="topline"><button class="round" data-action="back" aria-label="Voltar à sacola">'+icon('back')+'</button><h2 id="payTitle">'+(done?'Resumo do pedido':'Finalizar pedido')+'</h2><button class="round" data-action="exit" aria-label="Fechar">'+icon('close')+'</button></div>'+
+ '<div class="inside">'+(done?confirmation:setup)+'<div class="ticket"><div class="ticketTitle">'+icon('bag')+'<h3>Seu pedido</h3><span>'+qty+(qty===1?' item':' itens')+'</span>'+(done?'':'<button data-action="back">Editar</button>')+'</div>'+list+'<div class="footnote">Valores estimados, sem adicionais.</div></div></div>'+
+ '<div class="bottom"><div class="bill"><div>Total estimado<strong>'+money(total)+'</strong></div><button class="primary" data-action="'+(done?'again':'finish')+'">'+(done?'Testar outra opção':pay?'Simular pedido':'Simular pagamento')+icon('next')+'</button></div><div class="demo">Demonstração privada · Sem cobrança ou envio à loja</div></div>'
+ dlg.querySelector('.inside').scrollTop=done?0:saved
+}
+window.startCheckout=()=>{
+ const grouped=new Map()
+ for(const line of lines){
+  const k=JSON.stringify([line.id,line.note])
+  if(!grouped.has(k))grouped.set(k,{...data[line.id],note:line.note,q:0})
+  grouped.get(k).q+=line.q
+ }
+ rows=Array.from(grouped.values())
+ total=rows.reduce((s,r)=>s+Math.round(r.price*100)*r.q,0)/100
+ if(total<25)return
+ qty=rows.reduce((s,r)=>s+r.q,0)
+ dineIn=pay=false
+ dlg.replaceChildren();draw();dlg.showModal()
+}
+dlg.onclick=e=>{
+ const a=e.target.closest('button')?.dataset.action
+ if(!a)return
+ if(a==='back'||a==='exit'){dlg.close();if(a==='exit')document.querySelector('#cart').close();return}
+ if(a==='pickup'||a==='dineIn')dineIn=a==='dineIn'
+ if(a==='card'||a==='later')pay=a==='later'
+ draw(a==='finish')
+ const target=dlg.querySelector('[data-action="'+a+'"]')||dlg.querySelector('.primary')
+ target.focus({preventScroll:true})
+}
+})()

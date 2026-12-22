@@ -1,0 +1,26 @@
+'use strict'
+function recovery(){
+ const msg=document.getElementById('recovery')
+ if(msg)msg.hidden=false
+}
+window.addEventListener('error',e=>{
+ const node=e.target
+ if(node instanceof HTMLImageElement){
+  if(!node.dataset.retried){
+   node.dataset.retried='1'
+   node.removeAttribute('srcset')
+   node.src='logo.jpg'
+  }else node.hidden=true
+ }else if(node instanceof HTMLScriptElement||node===window)recovery()
+},true)
+window.addEventListener('unhandledrejection',recovery)
+function connection(){
+ const box=document.getElementById('offline')
+ if(box)box.hidden=navigator.onLine
+}
+addEventListener('online',connection)
+addEventListener('offline',connection)
+addEventListener('DOMContentLoaded',()=>{
+ connection()
+ if(!window.catalogReady||!window.startCheckout)recovery()
+})

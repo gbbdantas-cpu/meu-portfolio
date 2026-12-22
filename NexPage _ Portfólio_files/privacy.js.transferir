@@ -1,0 +1,80 @@
+'use strict'
+const privacyStore=(()=>{
+ const key='casa.pref.v1',cartKey='casa.items.v1',day=86400000
+ const el=id=>document.getElementById(id)
+ function alertUser(msg){el('privacyStatus').textContent=msg;el('privacyStatus').hidden=false}
+ function read(k){try{return localStorage.getItem(k)}catch{return null}}
+ function remove(k){try{localStorage.removeItem(k);return true}catch{return false}}
+ function write(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+ function parse(k){
+  try{const raw=read(k);if(raw&&raw.length<200000)return JSON.parse(raw)}catch{}
+  return null
+ }
+ let mode=read(key)
+ if(!['yes','no'].includes(mode))mode=null
+ const pref=el('rememberBag'),notice=el('privacyNotice')
+ pref.checked=mode==='yes'
+ notice.hidden=!!mode&&read('casa.notice')==='v2'
+ function load(menu){
+  const legacy=parse('casaSP')
+  const saved=parse(cartKey)
+  let entries=[]
+  if(Array.isArray(legacy)&&!mode)entries=legacy
+  if(mode==='yes'&&saved&&Number.isSafeInteger(saved.until)&&saved.until>Date.now()&&saved.until<=Date.now()+day&&Array.isArray(saved.rows))entries=saved.rows
+  else if(read(cartKey))remove(cartKey)
+  const valid=entries.filter(r=>r&&Number.isInteger(r.id)&&menu[r.id]?.price>0&&Number.isInteger(r.q)&&r.q>0&&r.q<=99).map(r=>({id:r.id,q:r.q,note:typeof r.note==='string'&&!mode?r.note.slice(0,250):''}))
+  if(read('casaSP'))remove('casaSP')
+  if(valid.length!==entries.length)alertUser('Alguns itens salvos estavam inválidos. Confira sua sacola.')
+  return valid
+ }
+ let timer
+ function save(rows){
+  if(mode!=='yes'||read(key)!=='yes')return
+  const clean=rows.map(({id,q})=>({id,q}))
+  if(!clean.length){remove(cartKey);return}
+  const existing=parse(cartKey)
+  let until=Date.now()+day
+  if(existing?.until>Date.now()&&existing.until<=until&&JSON.stringify(existing.rows)===JSON.stringify(clean))until=existing.until
+  else if(!write(cartKey,JSON.stringify({until,rows:clean}))){
+   alertUser('Não foi possível salvar a sacola. Ela continua disponível nesta página.');return
+  }
+  clearTimeout(timer)
+  timer=setTimeout(()=>{if(parse(cartKey)?.until<=Date.now())remove(cartKey)},Math.max(1,until-Date.now()+20))
+ }
+ function setMode(remember){
+  mode=remember?'yes':'no'
+  const ok=write(key,mode)
+  if(ok)write('casa.notice','v2')
+  pref.checked=remember&&ok
+  notice.hidden=true
+  if(!remember||!ok){
+   const cleared=remove(cartKey)
+   if(!ok||!cleared)alertUser('O navegador limitou o armazenamento. Para conferir ou excluir dados, use as configurações do navegador.')
+  }else if(typeof window.bagContents==='function')save(window.bagContents())
+  el('legal').close()
+ }
+ window.addEventListener('storage',e=>{
+  if(e.key==='casa.notice'||e.key===key||e.key===null){mode=read(key);pref.checked=mode==='yes';notice.hidden=!!mode&&read('casa.notice')==='v2'}
+ })
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-policy]')
+  if(!btn)return
+  const id=btn.dataset.policy
+  if(id==='save')return setMode(pref.checked)
+  if(id==='yes'||id==='no')return setMode(id==='yes')
+  if(id==='close')return el('legal').close()
+  if(id==='clear'){
+   const ok=[cartKey,key,'casaSP','casa.notice'].map(remove).every(Boolean)
+   mode=null;pref.checked=false;notice.hidden=false
+   if(window.resetBag)window.resetBag()
+   el('legal').close()
+   alertUser(ok?'Sacola e preferências apagadas neste navegador.':'Para concluir a exclusão, limpe os dados do site nas configurações do navegador.')
+   return
+  }
+  el('legal').querySelectorAll('[data-page]').forEach(n=>n.hidden=n.dataset.page!==id)
+  el('legalTitle').textContent=btn.textContent
+  if(!el('legal').open)el('legal').showModal()
+  el('legal').scrollTop=0
+ })
+ return {load,save}
+})()
